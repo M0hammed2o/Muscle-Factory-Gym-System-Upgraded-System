@@ -1,0 +1,115 @@
+[
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "LatestReturnAndClear",
+    "RelativePath": "api/Fingerprint/auto/latest",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "StartAuto",
+    "RelativePath": "api/Fingerprint/auto/start",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "StopAuto",
+    "RelativePath": "api/Fingerprint/auto/stop",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "AutoVerify",
+    "RelativePath": "api/Fingerprint/auto/verify",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "SecuGenScannerServiceNew.Controllers.FingerprintController\u002BAutoVerifyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "CaptureTemplate",
+    "RelativePath": "api/Fingerprint/capture-template",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "ResetDevice",
+    "RelativePath": "api/Fingerprint/device/reset",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "Health",
+    "RelativePath": "api/Fingerprint/health",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.FingerprintController",
+    "Method": "Verify",
+    "RelativePath": "api/Fingerprint/verify",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "SecuGenScannerServiceNew.Controllers.FingerprintController\u002BVerifyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SecuGenScannerServiceNew.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SecuGenScannerServiceNew.WeatherForecast, SecuGenScannerServiceNew, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

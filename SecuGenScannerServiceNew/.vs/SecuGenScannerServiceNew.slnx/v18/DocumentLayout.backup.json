@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\services\\fingerprintwatchdogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\services\\fingerprintwatchdogservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\services\\fingerprintsdkservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\services\\fingerprintsdkservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\controllers\\fingerprintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\controllers\\fingerprintcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\services\\fingerprintsdkinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\services\\fingerprintsdkinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\secugenscannerservicenew.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\secugenscannerservicenew.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|c:\\users\\junsm\\downloads\\2026 gym system upgrade\\secugenscannerservicenew\\secugenscannerservicenew\\services\\autocaptureservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AD98D5D6-381D-A649-3D38-1C19A25E759B}|SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj|solutionrelative:secugenscannerservicenew\\services\\autocaptureservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FingerprintWatchdogService.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintWatchdogService.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Services\\FingerprintWatchdogService.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintWatchdogService.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Services\\FingerprintWatchdogService.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAADwv0IAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-06T20:57:50.698Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FingerprintSdkService.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintSdkService.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Services\\FingerprintSdkService.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintSdkService.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Services\\FingerprintSdkService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAECAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T15:53:23.58Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Program.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Program.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Program.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Program.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAawCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T15:49:27.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FingerprintController.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Controllers\\FingerprintController.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Controllers\\FingerprintController.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Controllers\\FingerprintController.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Controllers\\FingerprintController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T15:31:26.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FingerprintSdkInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintSdkInitializer.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Services\\FingerprintSdkInitializer.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\FingerprintSdkInitializer.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Services\\FingerprintSdkInitializer.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-03T15:52:56.702Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SecuGenScannerServiceNew.csproj",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\SecuGenScannerServiceNew.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-03T15:33:04.331Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AutoCaptureService.cs",
+              "DocumentMoniker": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\AutoCaptureService.cs",
+              "RelativeDocumentMoniker": "SecuGenScannerServiceNew\\Services\\AutoCaptureService.cs",
+              "ToolTip": "C:\\Users\\junsm\\Downloads\\2026 Gym System Upgrade\\SecuGenScannerServiceNew\\SecuGenScannerServiceNew\\Services\\AutoCaptureService.cs",
+              "RelativeToolTip": "SecuGenScannerServiceNew\\Services\\AutoCaptureService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-04T08:54:32.774Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

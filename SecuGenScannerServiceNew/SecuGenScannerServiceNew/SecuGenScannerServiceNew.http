@@ -1,0 +1,6 @@
+@SecuGenScannerServiceNew_HostAddress = http://localhost:5196
+
+GET {{SecuGenScannerServiceNew_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

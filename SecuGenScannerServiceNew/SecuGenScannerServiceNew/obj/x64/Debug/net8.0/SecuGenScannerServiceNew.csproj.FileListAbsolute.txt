@@ -1,0 +1,53 @@
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\appsettings.Development.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\appsettings.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.staticwebassets.endpoints.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.exe
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.deps.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.runtimeconfig.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGenScannerServiceNew.pdb
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\SecuGen.FDxSDKPro.DotNet.Windows.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.csproj.AssemblyReference.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.AssemblyInfoInputs.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.AssemblyInfo.cs
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.csproj.CoreCompileInputs.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\scopedcss\bundle\SecuGenScannerServiceNew.styles.css
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\staticwebassets.build.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\staticwebassets.development.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\swae.build.ex.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenS.E3CBB33D.Up2Date
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\refint\SecuGenScannerServiceNew.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.pdb
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.genruntimeconfig.cache
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\ref\SecuGenScannerServiceNew.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\sgbledev.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\sgfdusdax64.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\sgfpamx.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\sgfplib.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\x64\Debug\net8.0\sgwsqlib.dll
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.csproj.AssemblyReference.cache
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.AssemblyInfoInputs.cache
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.AssemblyInfo.cs
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.csproj.CoreCompileInputs.cache
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.dll
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\refint\SecuGenScannerServiceNew.dll
+C:\Users\junsm\Downloads\2026 Gym System Upgrade\SecuGenScannerServiceNew\SecuGenScannerServiceNew\obj\x64\Debug\net8.0\SecuGenScannerServiceNew.pdb

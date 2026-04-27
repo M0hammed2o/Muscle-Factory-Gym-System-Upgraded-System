@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── Add Client ─────────────────────────────────────────────── -->
+<div class="mf-card">
+  <h2 class="section-title mb-4">Add Client</h2>
+
+  <form method="POST" class="row g-3" id="addClientForm">
+    <div class="col-md-3">
+      <label class="form-label">Name</label>
+      <input type="text" name="name" class="form-control" placeholder="First name" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Surname</label>
+      <input type="text" name="surname" class="form-control" placeholder="Last name" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Cellphone</label>
+      <input type="text" name="cellphone" class="form-control" placeholder="e.g. 0821234567">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">WhatsApp</label>
+      <input type="text" name="whatsapp" class="form-control" placeholder="Same as cell?">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Email</label>
+      <input type="email" name="email" class="form-control" placeholder="client@email.com">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">ID Number</label>
+      <input type="text" name="id_number" class="form-control" placeholder="13-digit ID">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Billing Type</label>
+      <select name="billing_type" class="form-select" required>
+        <option value="per_session">Per Session</option>
+        <option value="monthly">Monthly</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Rate (R)</label>
+      <input type="number" step="0.01" name="price_per_day" class="form-control" placeholder="e.g. 350">
+    </div>
+    <div class="col-12">
+      <button id="addClientBtn" type="submit" class="btn btn-primary">
+        <i class="fas fa-user-plus"></i> Add Client
+      </button>
+      <span class="text-muted small ms-2" id="cooldownMsg" style="display:none;">Submitting…</span>
+    </div>
+  </form>
+</div>
+
+<!-- ── Client list ────────────────────────────────────────────── -->
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h3 class="section-title">All Clients</h3>
+      <div class="section-sub">Active gym members</div>
+    </div>
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+      <div style="position:relative;">
+        <i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.8rem;"></i>
+        <input type="text" id="clientTableSearch" class="form-control form-control-sm"
+               placeholder="Search name…" style="padding-left:30px;width:220px;">
+      </div>
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('report') }}">
+        <i class="fas fa-chart-bar"></i> Monthly Report
+      </a>
+    </div>
+  </div>
+
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Cellphone</th>
+          <th>Email</th>
+          <th>Billing</th>
+          <th>Rate (R)</th>
+          <th>Fingerprint</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in clients %}
+          {% set cid  = c['id'] %}
+          {% set hfp  = (c.get('has_fingerprint') or 0) %}
+          {% set btype = c.get('billing_type') or 'per_session' %}
+          <tr data-name="{{ (c['name'] ~ ' ' ~ c['surname']) | lower }}">
+            <td>
+              <div style="font-weight:600;">{{ c['name'] }} {{ c['surname'] }}</div>
+            </td>
+            <td class="text-muted">{{ c['cellphone'] or '—' }}</td>
+            <td class="text-muted" style="font-size:.82rem;">{{ c['email'] or '—' }}</td>
+            <td>
+              {% if btype == 'monthly' %}
+                <span class="badge bg-primary">Monthly</span>
+              {% else %}
+                <span class="badge bg-secondary">Per Session</span>
+              {% endif %}
+            </td>
+            <td style="font-weight:600;">
+              R {{ '%.2f'|format(c['price_per_day'] if c['price_per_day'] is not none else 0) }}
+            </td>
+            <td>
+              {% if hfp %}
+                <span class="badge bg-success"><i class="fas fa-fingerprint me-1"></i>Enrolled</span>
+              {% else %}
+                <span class="badge bg-warning">Not enrolled</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <a href="{{ url_for('edit_client', client_id=cid) }}" class="btn btn-sm btn-outline-secondary">
+                  <i class="fas fa-pen"></i> Edit
+                </a>
+
+                <form method="POST" action="{{ url_for('enroll_fingerprint_for_client', client_id=cid) }}">
+                  <button type="submit" class="btn btn-sm btn-primary">
+                    <i class="fas fa-fingerprint"></i>
+                    {% if hfp %}Re-enroll{% else %}Enroll{% endif %}
+                  </button>
+                </form>
+
+                {% if hfp %}
+                  <form method="POST" action="{{ url_for('remove_fingerprint_for_client', client_id=cid) }}"
+                        onsubmit="return confirm('Remove fingerprint for this client?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('delete_client', client_id=cid) }}"
+                      onsubmit="return confirm('Delete this client? This cannot be undone.');">
+                  <button type="submit" class="btn btn-sm btn-danger">
+                    <i class="fas fa-user-minus"></i>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-muted text-center" style="padding:32px;">No clients yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+/* ── Live table search ── */
+(function() {
+  const input = document.getElementById("clientTableSearch");
+  if (!input) return;
+  input.addEventListener("input", function() {
+    const q = this.value.toLowerCase().trim();
+    document.querySelectorAll("tbody tr[data-name]").forEach(row => {
+      row.style.display = (!q || row.dataset.name.includes(q)) ? "" : "none";
+    });
+  });
+})();
+
+/* ── Submit cooldown ── */
+(function() {
+  const form = document.getElementById("addClientForm");
+  const btn  = document.getElementById("addClientBtn");
+  const msg  = document.getElementById("cooldownMsg");
+  if (!form || !btn) return;
+  let locked = false;
+  form.addEventListener("submit", function() {
+    if (locked) return;
+    locked = true;
+    btn.disabled = true;
+    const orig = btn.innerHTML;
+    let s = 3;
+    if (msg) { msg.style.display = "inline"; msg.textContent = "Submitting…"; }
+    btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Please wait (${s})`;
+    const t = setInterval(() => {
+      s--;
+      if (s <= 0) {
+        clearInterval(t);
+        btn.innerHTML = orig;
+        btn.disabled = false;
+        locked = false;
+        if (msg) msg.style.display = "none";
+      } else {
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Please wait (${s})`;
+      }
+    }, 1000);
+  });
+})();
+</script>
+{% endblock %}

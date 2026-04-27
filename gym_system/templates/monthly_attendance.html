@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Monthly Attendance</h2>
+      <div class="section-sub">{{ month_label }}</div>
+    </div>
+    <form class="d-flex gap-2" method="get" action="{{ url_for('monthly_attendance') }}">
+      <div style="position:relative;">
+        <i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:.8rem;"></i>
+        <input type="text" class="form-control form-control-sm"
+               name="q" placeholder="Search name…"
+               value="{{ search or '' }}" style="padding-left:30px;width:220px;">
+      </div>
+      <button class="btn btn-sm btn-outline-secondary" type="submit">
+        <i class="fas fa-filter"></i> Filter
+      </button>
+    </form>
+  </div>
+
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th style="width:50px;">#</th>
+          <th>Client</th>
+          <th style="width:160px;">Visits this month</th>
+          <th style="width:140px;">History</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in attendance %}
+        <tr>
+          <td class="text-muted">{{ loop.index }}</td>
+          <td style="font-weight:600;">{{ row['name'] }} {{ row['surname'] }}</td>
+          <td>
+            {% set vc = row['visit_count'] or 0 %}
+            {% if vc == 0 %}
+              <span class="text-muted">0 visits</span>
+            {% elif vc >= 20 %}
+              <span class="badge bg-success">{{ vc }} visits</span>
+            {% elif vc >= 10 %}
+              <span class="badge bg-primary">{{ vc }} visits</span>
+            {% else %}
+              <span class="badge bg-secondary">{{ vc }} visits</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('client_history', client_id=row['id']) }}"
+               class="btn btn-sm btn-outline-secondary">
+              <i class="fas fa-clock-rotate-left"></i> History
+            </a>
+          </td>
+        </tr>
+        {% else %}
+          <tr>
+            <td colspan="4" class="text-muted text-center" style="padding:32px;">
+              No attendance data for this month.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

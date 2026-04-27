@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── Header card ────────────────────────────────────────────── -->
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Payments</h2>
+      <div class="d-flex align-items-center gap-2 flex-wrap mt-1">
+        <span class="text-muted small">Billing month: <strong>{{ billing_month }}</strong></span>
+        {% if prev_month %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('payments', month=prev_month) }}">← Prev</a>
+        {% endif %}
+        {% if next_month %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('payments', month=next_month) }}">Next →</a>
+        {% endif %}
+        <form method="get" action="{{ url_for('payments') }}" class="d-flex align-items-center gap-2">
+          <input type="month" name="month" class="form-control form-control-sm"
+                 value="{{ billing_month }}" style="width:160px;">
+          <button class="btn btn-sm btn-primary" type="submit">View</button>
+        </form>
+      </div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{{ url_for('scan_payment_emails_gmail') }}" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-envelope-open-text"></i> Scan emails
+      </a>
+      <a href="{{ url_for('send_monthly_statements') }}" class="btn btn-sm btn-outline-secondary">
+        <i class="fas fa-paper-plane"></i> Send statements
+      </a>
+    </div>
+  </div>
+
+  <hr class="mf-hr">
+
+  <!-- Mark payment received -->
+  <div class="section-sub fw-600 mb-3" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">
+    <i class="fas fa-plus-circle me-1" style="color:var(--accent);"></i> Mark payment received
+  </div>
+  <form method="post" class="row g-2 align-items-end">
+    <input type="hidden" name="billing_month" value="{{ billing_month }}">
+    <div class="col-md-4">
+      <label class="form-label">Client</label>
+      <select name="client_id" class="form-select" required>
+        <option value="">— Select client —</option>
+        {% for c in clients %}
+          <option value="{{ c.get('id', c.id) }}">{{ c.get('name', c.name) }} {{ c.get('surname', c.surname) }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Amount (R)</label>
+      <input name="amount" class="form-control" placeholder="e.g. 350" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Date</label>
+      <input type="date" name="date" class="form-control" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Method</label>
+      <select name="method" class="form-select" required>
+        <option value="EFT">EFT</option>
+        <option value="Cash">Cash</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button class="btn btn-success w-100"><i class="fas fa-check"></i> Save</button>
+    </div>
+  </form>
+</div>
+
+<!-- ── Payment status table ───────────────────────────────────── -->
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h5 class="section-title">Client Payment Status</h5>
+      <div class="section-sub">Billing: {{ billing_month }}</div>
+    </div>
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <!-- Legend -->
+      <div class="d-flex gap-2 align-items-center" style="font-size:.75rem;">
+        <span class="badge bg-success">Paid</span>
+        <span class="badge bg-warning">Due</span>
+        <span class="badge bg-danger">Overdue</span>
+      </div>
+      <!-- Toggle -->
+      {% if show_all %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('payments', month=billing_month) }}">
+          <i class="fas fa-eye-slash"></i> Hide inactive
+        </a>
+      {% else %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('payments', month=billing_month, show_all=1) }}">
+          <i class="fas fa-eye"></i> Show all clients
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th style="width:120px;">Amount due</th>
+          <th style="width:110px;">Paid</th>
+          <th style="width:110px;">Method</th>
+          <th style="width:140px;">Last paid</th>
+          <th style="width:100px;">Status</th>
+          <th style="width:220px;">EFT Proof (OCR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in clients %}
+          {% set status = c.get('status', '—') %}
+
+          {% if status == 'PAID' %}
+            {% set tr_cls = 'tr-paid' %}
+          {% elif status == 'DUE' and today_day > 5 %}
+            {% set tr_cls = 'tr-late' %}
+          {% elif status == 'DUE' %}
+            {% set tr_cls = 'tr-due' %}
+          {% else %}
+            {% set tr_cls = '' %}
+          {% endif %}
+
+          <tr class="{{ tr_cls }}">
+            <td style="font-weight:600;">{{ c.get('name', c.name) }} {{ c.get('surname', c.surname) }}</td>
+
+            <td>
+              {% set due = c.get('amount_due', None) %}
+              {% if due is not none and due > 0 %}
+                <strong>R {{ '%.2f'|format(due) }}</strong>
+              {% elif due == 0 and status == 'PAID' %}
+                <span class="text-success">R 0.00</span>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+
+            <td>
+              {% set paid = c.get('paid', None) %}
+              {% if paid is not none and paid > 0 %}
+                R {{ '%.2f'|format(paid) }}
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+
+            <td class="text-muted">{{ c.get('method', '—') or '—' }}</td>
+            <td class="text-muted small">{{ c.get('last_paid_date', '—') or '—' }}</td>
+
+            <td>
+              {% if status == 'PAID' %}
+                <span class="badge bg-success">Paid</span>
+              {% elif status == 'DUE' and today_day > 5 %}
+                <span class="badge bg-danger">Overdue</span>
+              {% elif status == 'DUE' %}
+                <span class="badge bg-warning">Due</span>
+              {% else %}
+                <span class="text-muted small">No activity</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <form action="{{ url_for('upload_payment_proof', client_id=c.get('id', c.id), month=billing_month) }}"
+                    method="post" enctype="multipart/form-data"
+                    class="d-flex gap-1 align-items-center">
+                <input type="file" name="proof" accept="image/*"
+                       class="form-control form-control-sm" required style="font-size:.75rem;">
+                <button type="submit" class="btn btn-sm btn-primary">
+                  <i class="fas fa-upload"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-muted text-center" style="padding:32px;">
+              No clients with activity this month.
+              {% if not show_all %}
+                <a href="{{ url_for('payments', month=billing_month, show_all=1) }}">Show all clients</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-muted mt-3 mb-0" style="font-size:.78rem;">
+    <i class="fas fa-circle-info me-1"></i>
+    Green = Paid · Yellow = Due within first 5 days · Red = Overdue after 5th ·
+    Inactive rows hidden by default. EFT proof uses OCR to auto-detect client + amount.
+  </p>
+</div>
+{% endblock %}

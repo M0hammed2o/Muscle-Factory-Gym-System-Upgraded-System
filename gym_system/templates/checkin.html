@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── Stat cards ─────────────────────────────────────────────── -->
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="stat-icon si-green"><i class="fas fa-user-check"></i></div>
+    <div>
+      <div class="stat-val">{{ today_count }}</div>
+      <div class="stat-lbl">Check-ins today</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon si-blue"><i class="fas fa-money-bill-wave"></i></div>
+    <div>
+      <div class="stat-val">R {{ '%.0f'|format(month_collected) }}</div>
+      <div class="stat-lbl">Collected — {{ billing_month }}</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon {% if month_outstanding > 0 %}si-red{% else %}si-green{% endif %}">
+      <i class="fas fa-{% if month_outstanding > 0 %}hourglass-half{% else %}circle-check{% endif %}"></i>
+    </div>
+    <div>
+      <div class="stat-val" style="color:{% if month_outstanding > 0 %}var(--red){% else %}var(--green){% endif %}">
+        R {{ '%.0f'|format(month_outstanding) }}
+      </div>
+      <div class="stat-lbl">Outstanding — {{ billing_month }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Low stock alert ────────────────────────────────────────── -->
+{% if low_stock_items %}
+<div class="low-stock-bar">
+  <i class="fas fa-triangle-exclamation" style="color:var(--amber);"></i>
+  <strong>Low stock:</strong>
+  {% for item in low_stock_items %}
+    <span class="ls-pill">{{ item.name }} ({{ item.stock_qty }} left)</span>
+  {% endfor %}
+  <a href="{{ url_for('supplements') }}" class="ms-auto" style="font-weight:600;color:inherit;">Manage →</a>
+</div>
+{% endif %}
+
+<!-- ── Check-in card ──────────────────────────────────────────── -->
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Check-in</h2>
+      <div class="section-sub">{{ today_label }}</div>
+    </div>
+  </div>
+
+  <!-- Fingerprint + controls -->
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <form method="post" action="{{ url_for('fingerprint_checkin') }}">
+      <button class="fp-btn" type="submit">
+        <i class="fas fa-fingerprint"></i> Scan Fingerprint
+      </button>
+    </form>
+
+    <a href="{{ url_for('scanner_health') }}" class="btn btn-outline-secondary">
+      <i class="fas fa-heart-pulse"></i> Scanner Health
+    </a>
+
+    <button class="btn btn-outline-success" type="button" id="autoScanBtn" aria-pressed="false">
+      <i class="fas fa-rotate"></i> Auto-scan: OFF
+    </button>
+  </div>
+
+  <div id="autoScanStatus" class="text-muted small mb-3" style="min-height:18px;"></div>
+
+  <hr class="mf-hr">
+
+  <!-- Manual check-in -->
+  <div class="section-sub fw-600 mb-2" style="font-size:0.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Manual Check-in</div>
+  <form method="post" class="row g-2 align-items-end">
+    <div class="col-md-8">
+      <label class="form-label">Search client</label>
+      <input type="text" id="clientSearch" class="form-control mb-2"
+             placeholder="Type name to filter…" autocomplete="off">
+      <select name="client_id" id="client_id" class="form-select" required>
+        <option value="">— Select client —</option>
+        {% for c in clients %}
+          <option value="{{ c['id'] }}">{{ c['name'] }} {{ c['surname'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-success w-100">
+        <i class="fas fa-check"></i> Check in
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- ── Today's check-ins ──────────────────────────────────────── -->
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h5 class="section-title">
+        Today's check-ins
+        <span class="badge bg-secondary ms-1">{{ today_count }}</span>
+      </h5>
+      <div class="section-sub">{{ today_label }}</div>
+    </div>
+  </div>
+
+  {% if todays_checkins %}
+    {% for row in todays_checkins %}
+      <div class="checkin-row">
+        <div class="checkin-num">{{ loop.index }}</div>
+        <div class="checkin-name">{{ row['name'] }} {{ row['surname'] }}</div>
+        <div class="checkin-time"><i class="fas fa-clock" style="margin-right:4px;opacity:.5;"></i>{{ row['check_time'] }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-muted small mb-0">No check-ins yet today.</p>
+  {% endif %}
+</div>
+
+<!-- ── Regenerate PDF ─────────────────────────────────────────── -->
+<div class="mf-card">
+  <h5 class="section-title mb-3">Regenerate Daily PDF</h5>
+  <form method="POST" action="{{ url_for('regenerate_checkin_pdf') }}" class="d-flex gap-2 align-items-end flex-wrap">
+    <div>
+      <label class="form-label">Date</label>
+      <input type="date" name="date" class="form-control" style="width:200px;" required>
+    </div>
+    <button type="submit" class="btn btn-outline-secondary">
+      <i class="fas fa-file-pdf"></i> Regenerate PDF
+    </button>
+  </form>
+  <p class="text-muted small mt-2 mb-0">PDFs saved in the <strong>check in list</strong> folder, grouped by month.</p>
+</div>
+
+<script>
+/* ── Dropdown live search ── */
+const searchBox  = document.getElementById("clientSearch");
+const selectEl   = document.getElementById("client_id");
+const allOptions = Array.from(selectEl.options);
+
+searchBox.addEventListener("input", function () {
+  const q = this.value.toLowerCase().trim();
+  selectEl.innerHTML = "";
+  allOptions.forEach(opt => {
+    if (!q || opt.value === "" || opt.text.toLowerCase().includes(q))
+      selectEl.appendChild(opt.cloneNode(true));
+  });
+  if (selectEl.options.length === 2) selectEl.selectedIndex = 1;
+  else selectEl.selectedIndex = 0;
+});
+
+/* ── Auto-scan ── */
+const btn      = document.getElementById("autoScanBtn");
+const statusEl = document.getElementById("autoScanStatus");
+let pollTimer = null, pollInFlight = false;
+
+function setAutoUI(on) {
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.innerHTML = on
+    ? '<i class="fas fa-rotate"></i> Auto-scan: ON'
+    : '<i class="fas fa-rotate"></i> Auto-scan: OFF';
+  btn.className = on ? "btn btn-success" : "btn btn-outline-success";
+  statusEl.textContent = on ? "Auto-scan is ON. Waiting for fingerprint…" : "";
+}
+
+async function loadAutoStatus() {
+  try {
+    const data = await (await fetch("/autoscan/status")).json();
+    setAutoUI(!!data.enabled);
+    if (data.enabled) startPolling(); else stopPolling();
+  } catch(e) { statusEl.textContent = "Cannot read auto-scan status."; }
+}
+
+async function toggleAuto() {
+  try {
+    const data = await (await fetch("/autoscan/toggle", { method: "POST" })).json();
+    setAutoUI(!!data.enabled);
+    if (data.enabled) startPolling(); else stopPolling();
+  } catch(e) { statusEl.textContent = "Auto-scan toggle failed."; }
+}
+
+function startPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(pollOnce, 2000);
+  pollOnce();
+}
+function stopPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = null; pollInFlight = false;
+}
+
+async function pollOnce() {
+  if (pollInFlight || btn.getAttribute("aria-pressed") !== "true") return;
+  pollInFlight = true;
+  try {
+    const data = await (await fetch("/fingerprint/auto_checkin", { method: "POST" })).json();
+    if (data.status === "disabled")        { setAutoUI(false); stopPolling(); return; }
+    if (data.status === "scanner_offline") { statusEl.textContent = "Scanner offline. Use manual check-in."; return; }
+    if (data.status === "no_templates")    { statusEl.textContent = "No fingerprints enrolled yet."; return; }
+    if (data.status === "busy")            { statusEl.textContent = "Scanner busy…"; return; }
+    if (data.status === "scan_failed")     { statusEl.textContent = "Scan failed. Try again."; return; }
+    if (data.status === "cooldown")        { statusEl.textContent = `${data.client_name} already checked in. Wait ${data.remaining}s.`; return; }
+    if (data.status === "no_match")        { statusEl.textContent = "Waiting for scan…"; return; }
+    if (data.status === "checked_in")      {
+      statusEl.textContent = `✓ ${data.client_name} checked in at ${data.time}.`;
+      setTimeout(() => window.location.reload(), 600);
+      return;
+    }
+  } catch(e) { statusEl.textContent = "Auto-scan error."; }
+  finally { pollInFlight = false; }
+}
+
+btn.addEventListener("click", toggleAuto);
+loadAutoStatus();
+</script>
+{% endblock %}

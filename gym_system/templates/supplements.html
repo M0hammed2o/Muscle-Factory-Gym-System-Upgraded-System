@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ── Add supplement ─────────────────────────────────────────── -->
+<div class="mf-card">
+  <h2 class="section-title mb-4">Supplements</h2>
+
+  <div class="section-sub fw-600 mb-3" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">
+    <i class="fas fa-plus-circle me-1" style="color:var(--accent);"></i> Add supplement
+  </div>
+  <form method="post" class="row g-2 mb-0">
+    <div class="col-md-3">
+      <label class="form-label">Name</label>
+      <input name="name" class="form-control" placeholder="Product name" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Price (R)</label>
+      <input name="price" class="form-control" placeholder="0.00" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Stock qty</label>
+      <input name="stock_qty" class="form-control" placeholder="0" required>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Low stock alert</label>
+      <input name="low_stock_threshold" class="form-control" placeholder="e.g. 5">
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+      <button class="btn btn-primary w-100">
+        <i class="fas fa-plus"></i> Add Supplement
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- ── Record sale ────────────────────────────────────────────── -->
+<div class="mf-card">
+  <h5 class="section-title mb-3">Record Supplement Sale</h5>
+  <form method="post" action="{{ url_for('sell_supplement') }}" class="row g-2 mb-0">
+    <div class="col-md-4">
+      <label class="form-label">Client</label>
+      <select name="client_id" class="form-select" required>
+        <option value="">— Select client —</option>
+        {% for c in clients %}
+          <option value="{{ c['id'] }}">{{ c['name'] }} {{ c['surname'] }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Supplement</label>
+      <select name="supplement_id" class="form-select" required>
+        <option value="">— Select supplement —</option>
+        {% for s in supplements %}
+          <option value="{{ s.id }}">{{ s.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Quantity</label>
+      <input name="quantity" type="number" min="1" value="1" class="form-control">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn btn-success w-100">
+        <i class="fas fa-shopping-cart"></i> Save Sale
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- ── Stock inventory ────────────────────────────────────────── -->
+<div class="mf-card">
+  <h5 class="section-title mb-3">Current Stock</h5>
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th style="width:130px;">Price (R)</th>
+          <th style="width:110px;">Stock</th>
+          <th style="width:140px;">Low alert at</th>
+          <th style="width:130px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in supplements %}
+        <tr>
+          <form method="post" action="{{ url_for('edit_supplement', supplement_id=s.id) }}">
+            <td>
+              <input class="form-control form-control-sm" name="name" value="{{ s.name }}" required>
+            </td>
+            <td>
+              <input class="form-control form-control-sm" name="price"
+                     value="{{ '%.2f'|format(s.price) }}" required>
+            </td>
+            <td>
+              {% set qty = s.stock_qty %}
+              {% set thr = s.low_stock_threshold or 0 %}
+              <div class="d-flex align-items-center gap-2">
+                <input class="form-control form-control-sm" name="stock_qty" value="{{ qty }}" required style="width:70px;">
+                {% if thr > 0 and qty <= thr %}
+                  <i class="fas fa-triangle-exclamation" style="color:var(--amber);" title="Low stock"></i>
+                {% endif %}
+              </div>
+            </td>
+            <td>
+              <input class="form-control form-control-sm" name="low_stock_threshold"
+                     value="{{ s.low_stock_threshold }}">
+            </td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-primary" type="submit">
+                  <i class="fas fa-check"></i> Save
+                </button>
+          </form>
+                <form method="post" action="{{ url_for('delete_supplement', supplement_id=s.id) }}"
+                      onsubmit="return confirm('Delete this supplement?');">
+                  <button class="btn btn-sm btn-danger" type="submit">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </form>
+              </div>
+            </td>
+        </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-muted text-center" style="padding:28px;">No supplements yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── Top sellers ────────────────────────────────────────────── -->
+<div class="mf-card">
+  <h5 class="section-title mb-3">Top Selling Supplements</h5>
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th style="width:160px;">Total qty sold</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in selling_stats %}
+        <tr>
+          <td style="font-weight:600;">{{ r.name }}</td>
+          <td>
+            <span class="badge bg-secondary">{{ r.total_qty or 0 }} units</span>
+          </td>
+        </tr>
+        {% else %}
+          <tr><td colspan="2" class="text-muted text-center" style="padding:24px;">No sales yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\sgbledev.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\sgfdusdax64.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\sgfpamx.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\sgfplib.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\sgwsqlib.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGenScannerServiceNew.exe
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\appsettings.Development.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\appsettings.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGenScannerServiceNew.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGenScannerServiceNew.deps.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGenScannerServiceNew.runtimeconfig.json
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGenScannerServiceNew.pdb
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\Microsoft.OpenApi.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\CC\source\repos\SecuGenScannerServiceNew\SecuGenScannerServiceNew\bin\Release\net8.0\win-x64\publish\SecuGen.FDxSDKPro.DotNet.Windows.dll

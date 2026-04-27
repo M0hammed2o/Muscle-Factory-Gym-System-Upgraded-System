@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mf-card">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Monthly Report</h2>
+      <div class="d-flex align-items-center gap-2 flex-wrap mt-1">
+        <span class="text-muted small">Billing month: <strong>{{ billing_month }}</strong></span>
+        {% if prev_month %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('report', month=prev_month) }}">← Prev</a>
+        {% endif %}
+        {% if next_month %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('report', month=next_month) }}">Next →</a>
+        {% endif %}
+        <form method="get" action="{{ url_for('report') }}" class="d-flex align-items-center gap-2">
+          <input type="month" name="month" class="form-control form-control-sm"
+                 value="{{ billing_month }}" style="width:160px;">
+          <button class="btn btn-sm btn-primary" type="submit">View</button>
+        </form>
+      </div>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{{ url_for('send_report', month=billing_month) }}" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-envelope"></i> Email to Owner
+      </a>
+      <a href="{{ url_for('send_monthly_statements', month=billing_month) }}" class="btn btn-sm btn-outline-secondary">
+        <i class="fas fa-paper-plane"></i> Send Statements
+      </a>
+      <a href="{{ url_for('send_monthly_statements', month=billing_month, force=1) }}"
+         class="btn btn-sm btn-outline-danger"
+         onclick="return confirm('Force resend statements for ALL clients this month?');">
+        <i class="fas fa-rotate"></i> Force Resend
+      </a>
+      <a href="{{ url_for('report_csv', month=billing_month) }}" class="btn btn-sm btn-success">
+        <i class="fas fa-file-csv"></i> Export CSV
+      </a>
+    </div>
+  </div>
+
+  <hr class="mf-hr">
+
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <form method="POST" action="{{ url_for('set_all_email_status') }}">
+      <input type="hidden" name="mode" value="active">
+      <input type="hidden" name="month" value="{{ billing_month }}">
+      <button type="submit" class="btn btn-sm btn-success">
+        <i class="fas fa-check-double"></i> All Active (Email ON)
+      </button>
+    </form>
+    <form method="POST" action="{{ url_for('set_all_email_status') }}">
+      <input type="hidden" name="mode" value="inactive">
+      <input type="hidden" name="month" value="{{ billing_month }}">
+      <button type="submit" class="btn btn-sm btn-outline-secondary">
+        <i class="fas fa-ban"></i> All Inactive (Email OFF)
+      </button>
+    </form>
+  </div>
+
+  <div class="mf-table-wrap">
+    <table class="mf-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Billing</th>
+          <th style="width:70px;">Visits</th>
+          <th style="width:100px;">Rate (R)</th>
+          <th style="width:110px;">Sessions (R)</th>
+          <th style="width:110px;">Supps (R)</th>
+          <th style="width:110px;">Total (R)</th>
+          <th style="width:90px;">Paid</th>
+          <th style="width:200px;">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in report_data %}
+        <tr {% if row.visit_count == 0 %}class="muted-row" style="opacity:.45;"{% endif %}>
+          <td style="font-weight:600;">{{ row.name }} {{ row.surname }}</td>
+          <td>
+            {% if row.get('billing_type') == 'monthly' %}
+              <span class="badge bg-primary">Monthly</span>
+            {% else %}
+              <span class="badge bg-secondary">Per Session</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.visit_count == 0 %}
+              <span class="text-muted">0</span>
+            {% else %}
+              <strong>{{ row.visit_count }}</strong>
+            {% endif %}
+          </td>
+          <td>{{ "%.2f"|format(row.price_per_day) }}</td>
+          <td>{{ "%.2f"|format(row.session_total) }}</td>
+          <td>{{ "%.2f"|format(row.supplements_total) }}</td>
+          <td><strong>{{ "%.2f"|format(row.grand_total) }}</strong></td>
+          <td>
+            {% if row.is_paid %}
+              <span class="badge bg-success">Paid</span>
+            {% elif row.visit_count == 0 %}
+              <span class="text-muted">—</span>
+            {% else %}
+              <span class="badge bg-warning">Unpaid</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              {% if row.visit_count == 0 %}
+                <span class="text-muted small">No visits</span>
+              {% elif row.exclude_from_emails %}
+                <span class="badge bg-secondary">Excluded</span>
+              {% else %}
+                <span class="badge bg-success">Will send</span>
+              {% endif %}
+
+              <!-- Toggle exclude -->
+              <form method="post"
+                    action="{{ url_for('toggle_exclude_email', client_id=row.client_id) }}">
+                <input type="hidden" name="month" value="{{ billing_month }}">
+                {% if row.exclude_from_emails %}
+                  <button class="btn btn-sm btn-outline-success py-0 px-2" type="submit" title="Include in emails">
+                    <i class="fas fa-check"></i>
+                  </button>
+                {% else %}
+                  <button class="btn btn-sm btn-outline-secondary py-0 px-2" type="submit" title="Exclude from emails">
+                    <i class="fas fa-xmark"></i>
+                  </button>
+                {% endif %}
+              </form>
+
+              <!-- Force-send to this client only -->
+              {% if row.email %}
+                <form method="post"
+                      action="{{ url_for('send_statement_single', client_id=row.client_id, month=billing_month) }}"
+                      onsubmit="return confirm('Force-send statement to {{ row.name }} {{ row.surname }} for {{ billing_month }}?');">
+                  <button class="btn btn-sm btn-outline-primary py-0 px-2" type="submit"
+                          title="Force-send statement to this client">
+                    <i class="fas fa-paper-plane"></i>
+                  </button>
+                </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
